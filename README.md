@@ -1,36 +1,134 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vanity — headless storefront demo
 
-## Getting Started
+A custom frontend for [vanity.pk](https://vanity.pk), built to replace their
+Shopify Liquid theme while keeping Shopify as the commerce engine.
 
-First, run the development server:
+**This is a static demo.** Two pages — homepage and the Cotton Lina product
+page — running on mock data shaped exactly like the Shopify Storefront API. No
+backend, no checkout, no API keys.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Page | Route |
+|---|---|
+| Homepage | `/` |
+| Cotton Lina PDP | `/products/cotton-lin` |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+All 24 products from the live store are seeded, so every card in every carousel
+links to a real product page.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## What's real
 
-To learn more about Next.js, take a look at the following resources:
+Pulled from the live storefront, so the client is looking at their own
+catalogue and photography:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Product titles, handles, prices and image URLs for all 24 products
+- Cotton Lina's full option matrix — sizes 32–42, colours White / Skin / Black,
+  cups A–DD, **90 variants**, Rs 950
+- Product description copy, restructured for the new layout
+- The size guide, following Vanity's own published measuring method
+- Brand details: free delivery over Rs 4,000, cash on delivery, contact and
+  social links
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## What's illustrative
 
-## Deploy on Vercel
+Clearly marked so nothing gets mistaken for live data:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Customer reviews** and the 4.8 / 214 rating — written to be representative.
+  A live build pulls these from Judge.me or Loox.
+- **Stock levels** — a realistic pattern where the extremes of the size range
+  sell out first, so the variant picker can demonstrate handling it.
+- **Collection handles** in the navigation.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## Architecture
+
+Next.js 16 App Router, React 19, TypeScript, Tailwind v4. No component library
+and no runtime dependencies beyond React — the whole page is fast on mobile
+data, which matters for this market.
+
+```
+app/
+  page.tsx                     Homepage
+  products/[handle]/page.tsx   PDP — statically generated for all 24 products
+components/
+  ui/  layout/  home/  product/
+lib/shopify/
+  types.ts     Storefront API-shaped types
+  index.ts     Data access — the only thing components import
+  queries.ts   GraphQL documents, written and ready
+  client.ts    Storefront transport, inactive until env vars are set
+  mock/        Seed catalogue + editorial content
+```
+
+### Connecting Shopify later
+
+The demo was built so this is a contained change. Components read products
+through `lib/shopify` and never touch mock data directly, and the mock objects
+already match the Storefront API's response shape.
+
+1. Add credentials:
+
+   ```bash
+   # .env.local
+   SHOPIFY_STORE_DOMAIN=vanity.myshopify.com
+   SHOPIFY_STOREFRONT_ACCESS_TOKEN=…
+   ```
+
+2. Remove the configuration guard in `lib/shopify/client.ts`.
+3. Swap the function bodies in `lib/shopify/index.ts` to call `storefront()`
+   with the documents already written in `lib/shopify/queries.ts`.
+
+No component changes. Cart mutations (`cartCreate`, `cartLinesAdd`) are
+written and waiting in `queries.ts` for when checkout goes in.
+
+---
+
+## Features
+
+**Homepage** — editorial split hero, reassurance strip, shop-by-category tiles,
+three product carousels (best sellers, budget store, new in), a brand story
+block, promotional offer tiles, and customer testimonials.
+
+**PDP** — sticky gallery with thumbnail column and hover zoom on desktop, a
+scroll-snap carousel on mobile, and a buy box where:
+
+- choosing a colour moves the gallery to that colourway's photograph
+- sold-out combinations grey out per selection rather than disappearing, so you
+  can see that a DD exists but isn't stocked in a 42
+- the size guide opens as a side panel instead of navigating away
+- a sticky bar carries the price and Add to bag once the buy box scrolls off
+
+Below the fold: benefit grid, comparison table, reviews with rating
+distribution, FAQ accordion, and related products.
+
+Both pages carry `Product` and store metadata as JSON-LD.
+
+---
+
+## Verification
+
+```bash
+npm run dev      # one terminal
+npm run check    # another
+```
+
+Drives real Chrome via Playwright: screenshots both pages at 1440 / 834 / 390,
+and asserts no horizontal overflow, no console errors, working variant
+selection, correct sold-out gating, sticky bar behaviour and the size guide.
+Screenshots land in `.screenshots/`.
+
+---
+
+## Not included
+
+No cart, checkout, search, customer accounts, or collection listing pages.
+Add to bag shows a confirmation and does nothing further. The newsletter and
+review forms have no handlers. Only Cotton Lina carries full PDP content —
+other products render with a rating only.

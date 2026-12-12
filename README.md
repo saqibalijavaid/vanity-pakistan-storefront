@@ -1,11 +1,21 @@
 # Vanity — headless storefront demo
 
+**Live:** https://vanityheadless.vercel.app
+
 A custom frontend for [vanity.pk](https://vanity.pk), built to replace their
 Shopify Liquid theme while keeping Shopify as the commerce engine.
 
 **This is a static demo.** Two pages — homepage and the Cotton Lina product
 page — running on mock data shaped exactly like the Shopify Storefront API. No
 backend, no checkout, no API keys.
+
+The demo is deliberately kept out of search, because it is an unapproved
+rebuild of a real trading brand’s storefront carrying their name and their
+product copy. Three things enforce that and have to change together if it
+ever goes live with their agreement: the `disallow` rule in `app/robots.ts`,
+the `robots` block in `app/layout.tsx`, and the `X-Robots-Tag` header in
+`vercel.json`. `metadataBase` points at the demo URL rather than vanity.pk
+for the same reason. The URL still works when sent to someone directly.
 
 ```bash
 npm install

@@ -26,7 +26,9 @@ const jost = Jost({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://vanity.pk"),
+  // Points at the demo, not at vanity.pk. This build is not that shop, and
+  // emitting their domain in our link previews would imply it was.
+  metadataBase: new URL("https://vanityheadless.vercel.app"),
   title: {
     default: "Vanity — Pakistan's trusted bra brand",
     template: "%s · Vanity",
@@ -38,6 +40,9 @@ export const metadata: Metadata = {
     locale: "en_PK",
     siteName: "Vanity",
   },
+  // Unapproved demo of a real brand's storefront. See the note in
+  // app/robots.ts: this, robots.ts and the vercel.json header flip together.
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({

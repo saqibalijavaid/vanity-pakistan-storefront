@@ -18,7 +18,7 @@ export function PromoTiles({ products }: { products: Product[] }) {
       product: budget,
       eyebrow: "Budget store",
       title: "Everything under Rs 1,000",
-      copy: "Twelve styles that cost less than lunch for two — and outlast both.",
+      copy: "Twelve styles that cost less than lunch for two, and outlast both.",
       href: "/collections/under-1000",
       tone: "bg-wine text-cream",
     },

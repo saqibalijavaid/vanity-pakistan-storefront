@@ -86,7 +86,7 @@ export function SizeChartModal({
               {
                 n: "03",
                 t: "Subtract one from the other",
-                d: "The difference between the two gives your cup. A 32in band with a 35in bust is a 3in difference — a 32C.",
+                d: "The difference between the two gives your cup. A 32in band with a 35in bust is a 3in difference: a 32C.",
               },
             ].map((step) => (
               <li key={step.n} className="flex gap-4">
@@ -144,7 +144,7 @@ export function SizeChartModal({
 
           <p className="mt-6 text-[0.8125rem] text-muted">
             Between two sizes? Take the larger band. If the fit still isn&rsquo;t
-            right, exchange it within 7 days — we&rsquo;d rather get you the
+            right, exchange it within 7 days, we&rsquo;d rather get you the
             correct size.
           </p>
         </div>

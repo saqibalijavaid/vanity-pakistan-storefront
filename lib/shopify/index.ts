@@ -130,7 +130,7 @@ function buildVariants(seed: SeedProduct): ProductVariant[] {
 function buildProduct(seed: SeedProduct): Product {
   const variants = buildVariants(seed);
   const images = seed.images.map((url, i) =>
-    toImage(url, `${seed.title} — view ${i + 1}`),
+    toImage(url, `${seed.title}, view ${i + 1}`),
   );
   const isCottonLina = seed.handle === "cotton-lin";
 
@@ -140,7 +140,7 @@ function buildProduct(seed: SeedProduct): Product {
     title: seed.title,
     description: isCottonLina
       ? "A wire-free bra in 100% pure cotton, made for all-day comfort."
-      : `${seed.title} — everyday comfort from Vanity.`,
+      : `${seed.title}, everyday comfort from Vanity.`,
     descriptionHtml: isCottonLina ? COTTON_LINA_HTML : "",
     vendor: "Vanity",
     productType: "Bra",
@@ -162,7 +162,7 @@ function buildProduct(seed: SeedProduct): Product {
       ? { ...COTTON_LINA_META, faqs: COTTON_LINA_FAQS }
       : { rating: { value: 4.6, count: 40 + (Number(seed.id.slice(-2)) % 90) } },
     seo: {
-      title: `${seed.title} — Vanity`,
+      title: `${seed.title}, Vanity`,
       description: null,
     },
   };

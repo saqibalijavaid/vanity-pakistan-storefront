@@ -167,7 +167,7 @@ export function ProductDetail({ product }: { product: Product }) {
                             disabled={!available}
                             aria-label={value}
                             aria-pressed={selected}
-                            title={available ? value : `${value} — sold out`}
+                            title={available ? value : `${value}, sold out`}
                             className={cn(
                               "relative grid h-10 w-10 place-items-center rounded-full transition-all duration-200",
                               selected
@@ -233,7 +233,7 @@ export function ProductDetail({ product }: { product: Product }) {
               <>
                 <span className="h-1.5 w-1.5 rounded-full bg-faint" />
                 <span className="text-muted">
-                  This combination is sold out — try another cup or colour
+                  This combination is sold out. Try another cup or colour
                 </span>
               </>
             )}
@@ -274,7 +274,7 @@ export function ProductDetail({ product }: { product: Product }) {
                   <Check className="h-4 w-4" /> Added to bag
                 </>
               ) : variant?.availableForSale ? (
-                `Add to bag — ${formatMoney(variant.price)}`
+                `Add to bag · ${formatMoney(variant.price)}`
               ) : (
                 "Sold out"
               )}

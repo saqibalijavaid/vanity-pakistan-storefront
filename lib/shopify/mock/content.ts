@@ -30,7 +30,7 @@ sensitive skin.</p>
 <h3>Sustainable and eco-friendly</h3>
 <p>Choosing cotton is not just a personal preference but a step toward sustainable
 fashion. Cotton is biodegradable, so it doesn't contribute to landfill waste the way
-synthetic fabrics do — and organic cotton farming reduces the harmful chemicals used in
+synthetic fabrics do, and organic cotton farming reduces the harmful chemicals used in
 conventional production.</p>
 
 <h3>Made for every day</h3>
@@ -75,7 +75,7 @@ export const COTTON_LINA_BENEFITS: Benefit[] = [
 export const COTTON_LINA_META: ProductMetafields = {
   subtitle: "Non-wired · Full coverage · Everyday cotton",
   fabric: "100% pure cotton",
-  fit: "True to size — full coverage",
+  fit: "True to size, full coverage",
   wire: "Wire-free",
   padding: "Unpadded, seamed cups",
   closure: "Back hook and eye, adjustable straps",
@@ -83,7 +83,7 @@ export const COTTON_LINA_META: ProductMetafields = {
   care: [
     "Hand wash in cold water with a mild detergent",
     "Do not bleach or wring",
-    "Dry flat in the shade — direct sun fades cotton",
+    "Dry flat in the shade; direct sun fades cotton",
     "Warm iron if needed, never on the hooks",
   ],
   rating: { value: 4.8, count: 214 },
@@ -98,12 +98,12 @@ export const COTTON_LINA_FAQS: Faq[] = [
   {
     question: "Is it really wire-free? Will it still support me?",
     answer:
-      "Yes — there is no underwire anywhere in this bra. Support comes from the wide elasticated band and the seamed cup construction instead, which is why it holds without pressing. It is our most recommended style for all-day wear.",
+      "Yes, there is no underwire anywhere in this bra. Support comes from the wide elasticated band and the seamed cup construction instead, which is why it holds without pressing. It is our most recommended style for all-day wear.",
   },
   {
     question: "Will it show under a fitted shirt?",
     answer:
-      "The cups are seamed rather than moulded, so there is a soft seam line. Under a kameez, kurta or any fabric with body it is invisible. Under a very thin fitted t-shirt you may see the seam — Light Pad is the better choice there.",
+      "The cups are seamed rather than moulded, so there is a soft seam line. Under a kameez, kurta or any fabric with body it is invisible. Under a very thin fitted t-shirt you may see the seam, Light Pad is the better choice there.",
   },
   {
     question: "What if the size is wrong when it arrives?",

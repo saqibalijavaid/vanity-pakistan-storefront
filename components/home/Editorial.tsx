@@ -15,7 +15,7 @@ export function Editorial({ product }: { product: Product }) {
     {
       icon: "wire-free" as const,
       title: "No underwire, by design",
-      body: "Wires restrict lymph flow and leave marks by evening. Every Cotton Lina is built without one — support comes from the band and the cut instead.",
+      body: "Wires restrict lymph flow and leave marks by evening. Every Cotton Lina is built without one, support comes from the band and the cut instead.",
     },
     {
       icon: "breathable" as const,

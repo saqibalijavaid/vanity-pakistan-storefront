@@ -124,7 +124,7 @@ export function ProductGallery({
             <div key={img.url} className="relative aspect-4/5 w-screen bg-sand">
               <Image
                 src={shopifyImage(img.url, 900)}
-                alt={img.altText ?? `${title} — view ${i + 1}`}
+                alt={img.altText ?? `${title}, view ${i + 1}`}
                 fill
                 priority={i === 0}
                 sizes="100vw"

@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { FOOTER_MENUS } from "@/lib/shopify/mock/content";
 import { Container } from "@/components/ui";
+import { PlaceholderLinks } from "./PlaceholderLinks";
 
 export function Footer() {
   return (
     <footer className="border-t border-line bg-sand">
+      <PlaceholderLinks />
       <Container>
         {/* Newsletter */}
         <div className="grid gap-10 border-b border-line-strong py-16 lg:grid-cols-2 lg:gap-20">
@@ -16,7 +18,7 @@ export function Footer() {
             </h2>
             <p className="mt-4 max-w-md text-[0.9375rem] text-ink-soft">
               One email a month. Sizing advice worth reading, and first look at
-              restocks — we know how often your size sells out.
+              restocks, we know how often your size sells out.
             </p>
           </div>
 
@@ -59,17 +61,17 @@ export function Footer() {
             </p>
             <p className="mt-5 text-[0.8125rem] text-muted">
               <a
-                href="mailto:vanitypakistan@gmail.com"
+                href="#"
                 className="underline decoration-line-strong underline-offset-4 hover:text-wine"
               >
-                vanitypakistan@gmail.com
+                Email coming soon
               </a>
             </p>
             <div className="mt-4 flex gap-4 text-[0.75rem] tracking-[0.12em] uppercase text-muted">
-              <a href="https://facebook.com/vanitypakistann" className="hover:text-wine">
+              <a href="#" className="hover:text-wine">
                 Facebook
               </a>
-              <a href="https://instagram.com/vanitypakistann" className="hover:text-wine">
+              <a href="#" className="hover:text-wine">
                 Instagram
               </a>
             </div>
@@ -97,6 +99,17 @@ export function Footer() {
         {/* Base */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line-strong py-6 text-[0.75rem] text-muted">
           <p>&copy; {new Date().getFullYear()} Vanity Pakistan. All rights reserved.</p>
+          <p>
+            Designed and developed by{" "}
+            <a
+              href="https://maltoki.dev"
+              target="_blank"
+              rel="noopener"
+              className="underline decoration-line-strong underline-offset-4 hover:text-wine"
+            >
+              Maltoki Dev
+            </a>
+          </p>
           <div className="flex items-center gap-3">
             <span className="tracking-[0.12em] uppercase">We accept</span>
             <div className="flex gap-2">

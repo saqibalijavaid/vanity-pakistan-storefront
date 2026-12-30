@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   // emitting their domain in our link previews would imply it was.
   metadataBase: new URL("https://vanityheadless.vercel.app"),
   title: {
-    default: "Vanity — Pakistan's trusted bra brand",
+    default: "Vanity: Pakistan's trusted bra brand",
     template: "%s · Vanity",
   },
   description:

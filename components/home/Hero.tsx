@@ -38,7 +38,7 @@ export function Hero({ product }: { product: Product }) {
 
             <p className="mt-7 max-w-sm text-[1rem] text-ink-soft">
               No wires. No digging. Pure cotton that breathes through a Lahore
-              summer — cut in the sizes Pakistani women actually wear, from a 32
+              summer, cut in the sizes Pakistani women actually wear, from a 32
               to a 50.
             </p>
 
@@ -76,7 +76,7 @@ export function Hero({ product }: { product: Product }) {
                   centre keeps it inside the layout — origin-left threw it off
                   the top of the section. */}
               <span className="absolute top-1/2 -left-24 z-3 hidden w-40 -translate-y-1/2 -rotate-90 text-center text-[0.625rem] tracking-[0.3em] uppercase text-muted xl:block">
-                Cotton — No. 01
+                Cotton, No. 01
               </span>
 
               <Link
@@ -85,7 +85,7 @@ export function Hero({ product }: { product: Product }) {
               >
                 <EditorialImage
                   src={main}
-                  alt={`${product.title} — Vanity`}
+                  alt={`${product.title}, Vanity`}
                   treatment="warm"
                   focal="50% 42%"
                   width={1080}

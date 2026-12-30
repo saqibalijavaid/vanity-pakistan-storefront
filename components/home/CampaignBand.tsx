@@ -51,7 +51,7 @@ export function CampaignBand({ product }: { product: Product }) {
                 <figure>
                   <EditorialImage
                     src={src}
-                    alt={`${product.title} — ${detail.label}`}
+                    alt={`${product.title}, ${detail.label}`}
                     treatment="warm"
                     focal={detail.focal}
                     zoom={detail.zoom}

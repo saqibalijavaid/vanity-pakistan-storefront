@@ -12,7 +12,7 @@ import { Container, SectionHeading } from "@/components/ui";
 const ROWS: { criterion: string; vanity: string; typical: string; vanityWins: boolean }[] = [
   {
     criterion: "Underwire",
-    vanity: "None — support from the band and cut",
+    vanity: "None: support from the band and cut",
     typical: "Wired, pressing on lymph vessels",
     vanityWins: true,
   },
